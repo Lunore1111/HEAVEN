@@ -12,21 +12,31 @@ info_table table[64];
 int table_pos = 0;
 char universal_value[64];
 int current = 0;
-char* format = "d";
-char* string_format = "s"; 
+
 int store_type = 0;
 char temp_var_name[10];
 
+
 bool check_var_syntax = false;
+
+//formats
+i32 global_type = 0;
+char* i32_format = "PRId32";
+char* i64_format = "PRId64";
+char* float_format = "f";
+char* string_format = "s";
+char* char_format = "c";
 
 void upper_part(FILE *out)
 {
-char str[] = "#include<stdio.h>\n int main(){\n";
+char str[] = "#include<inttypes.h>\n \
+#include<stdio.h>\n \
+int main(){\n\n";
    fputs(str,out);
 }
 void lower_part(FILE *out)
 {
-    char str[] =" }\n";
+    char str[] ="\n}\n";
     fputs(str,out);
 }
 
@@ -117,15 +127,36 @@ void expect_any_read(Tokens any_type)
   }
    current++;
 }
-bool expect_any_var(Tokens any_type)
+
+void expect_any_var_type(Tokens any_type)
+{
+  if(tokens[current].type == TKN_I32) global_type = TKN_I32;
+  else if(tokens[current].type == TKN_I64) global_type = TKN_I64;
+  else if(tokens[current].type == TKN_F32) global_type = TKN_F32;
+  else if(tokens[current].type == TKN_F64) global_type = TKN_F64;
+  else if(tokens[current].type == TKN_VAR_STRING) global_type = TKN_VAR_STRING;
+  // else if(tokens[current].type == TKN_C1) global_type = "c1";
+  else if(tokens[current].type == TKN_B1) global_type = TKN_B1;
+  else
+  {
+
+  }
+  current++;
+}
+
+bool expect_any_syntax_var(Tokens any_type)
 {
   if(tokens[current].type == TKN_ASSIGN)
   { 
     current++; 
-    if(tokens[current].type == TKN_INT_LIT) 
-    {
-      current++;
-    }
+  if(tokens[current].type == TKN_INT_LIT) current++;
+  else if(tokens[current].type == TKN_INT_LIT) current++;
+  else if(tokens[current].type == TKN_FLOAT_LIT) current++;
+  else if(tokens[current].type == TKN_FLOAT_LIT) current++;
+  else if(tokens[current].type == TKN_STRING) current++;
+  // else if(tokens[current].type == TKN_C1) current++;
+  else if(tokens[current].type == TKN_BOOL_VALUE) current++;
+    
     check_var_syntax = true;
     return check_var_syntax;
   }
@@ -152,12 +183,15 @@ expect(TKN_RPAREN);
 expect(TKN_SEMI);
 // printf("my data is : %s",data);
 printf("store type is %d",store_type);
-if(store_type == TKN_I32) fprintf(out,"printf(\"%%%s\\n\",%s);",format,temp_var_name);
+if(store_type == TKN_I32) 
+{
+  fprintf(out,"printf(\"%%\"%s,%s);\n",i32_format,temp_var_name);
+}
 
 else 
 { 
-  fprintf(out,"printf(\"%%s\\n\",\"%s\");",universal_value);
-   // printf("parser.c :  else part run in write ");
+  fprintf(out,"printf(\"%%s\\n\",\"%s\");\n",universal_value); 
+  // printf("parser.c :  else part run in write ");
 }
 
 }
@@ -170,20 +204,20 @@ void parse_read(FILE* out)
    expect(TKN_RPAREN);
    expect(TKN_SEMI);
    printf("parser.c : temp_var_name is -> %s\n",temp_var_name);
-   fprintf(out,"scanf(\"%%%s\",&%s);",format,temp_var_name);
+   fprintf(out,"scanf(\"%%%s\",&%s);\n",i32_format,temp_var_name);
    
 }
 
 
 void parse_main(FILE *out)
 {
-    expect(TKN_AMPERSAND); // +1
+    expect(TKN_AT_SIGN); // +1
     expect(TKN_UNIQUE_NAME); // +2 
     expect(TKN_CURLY_L); //+3
     upper_part(out);
 }
 
-void parse_int_expression(FILE* out)
+void parse_statement(FILE* out)
 {
   expect(TKN_VAR);
   char* name = tokens[current-1].value;
@@ -191,25 +225,86 @@ void parse_int_expression(FILE* out)
   table[table_pos].identifier = name;
   // printf("in int expression after table get assign -> %s\n",table[table_pos].identifier);
   expect(TKN_COLON);
-  expect(TKN_I32);
-  table[table_pos].type = TKN_I32; 
-  expect_any_var(tokens[current].type); 
+  expect_any_var_type(tokens[current].type); 
+  expect_any_syntax_var(tokens[current].type); 
   char* val = tokens[current-1].value;
   table[table_pos].value = val;
+  printf("variable value is %s\n",val);
   expect(TKN_SEMI);
   
 
   if(check_var_syntax)
   { 
-  fprintf(out,"int %s =",name);
-  fprintf(out,"%s ;",val);
+  
+    // codegen:  all the type 
+    // if it has value 
+    // eg.  x : i32 = 10;
+    // not for x : i32;
+
+  if(global_type == TKN_I32)
+  {
+  printf("i32 var generated");
+  fprintf(out,"int32_t %s =",name);
+  fprintf(out,"%s;\n",val);
   }
+
+  else if(global_type == TKN_I64)
+  {
+  fprintf(out,"int64_t %s =",name);
+  fprintf(out,"%s;\n",val);
+  }
+  
+  else if(global_type == TKN_F32)
+  {
+  fprintf(out,"float %s =",name);
+  fprintf(out,"%sf;\n",val);
+  }
+
+  else if(global_type == TKN_F64)
+  {
+  fprintf(out,"double %s =",name);
+  fprintf(out,"%s;\n",val);
+  }
+
+  else if(global_type ==  TKN_VAR_STRING)
+  {
+  fprintf(out,"char %s[256] =",name);
+  fprintf(out,"\"%s\";\n",val);
+  }
+
+  else if(global_type == TKN_B1)
+  {
+  fprintf(out,"bool %s =",name);
+  fprintf(out,"%s;\n",val);
+  }
+ 
+  }
+  
+  // this part codegen all types 
+  // if declaration without type 
+  // eg x : i32;
+  
   else
   {
-   fprintf(out,"int %s;",name);
+
+  if(global_type == TKN_I32) fprintf(out,"int32_t %s =",name);
+
+  else if(global_type == TKN_I64) fprintf(out,"int64_t %s =",name);
+  
+  else if(global_type == TKN_F32) fprintf(out,"float %s;",name);
+
+  else if(global_type == TKN_F64) fprintf(out,"double %s;",name);
+
+  else if(global_type ==  TKN_VAR_STRING) fprintf(out,"char %s[256];",name);
+  
+  else if(global_type == TKN_B1) fprintf(out,"bool %s;",name);
+  
   }
   table_pos++;
 }
+
+
+
 void parse_lower_main(FILE *out)
 {
     expect(TKN_CURLY_R);
@@ -218,7 +313,7 @@ void parse_lower_main(FILE *out)
 
 void parse(FILE *out)
 {
-    if(tokens[current].type == TKN_AMPERSAND)
+    if(tokens[current].type == TKN_AT_SIGN)
         {
             parse_main(out);
             
@@ -226,7 +321,7 @@ void parse(FILE *out)
     while(current < tkn_count-1) 
     {   
         if(tokens[current].type == TKN_WRITELN) parse_write(out,tokens[current].type);
-        else if(tokens[current].type == TKN_VAR) parse_int_expression(out);
+        else if(tokens[current].type == TKN_VAR) parse_statement(out);
         else if(tokens[current].type == TKN_READLN) parse_read(out);
         else 
         {

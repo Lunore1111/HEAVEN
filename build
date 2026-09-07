@@ -1,4 +1,4 @@
 #!/bin/bash
 
 CC=/opt/homebrew/bin/gcc-15
-CC -std=c23 -I./libs compiler/hvnc.c src/*.c -o compiler/hvnc  
+$CC -std=c23 -I./libs -I./include/libs -L./include/lib compiler/hvnc.c src/*.c -lCTemp -o compiler/hvnc  

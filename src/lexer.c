@@ -1,7 +1,8 @@
-#include "./lexer.h"
+#include<lexer.h>
 
 const char *enum_strings[] = 
 { 
+
 "TKN_RANDOM_IDEN", 
 "TKN_WRITELN", 
 "TKN_INT_LIT", 
@@ -11,9 +12,11 @@ const char *enum_strings[] =
 "TKN_LPAREN", 
 "TKN_RPAREN", 
 "TKN_CURLY_L", 
-"TKN_CURLY_R", 
+"TKN_CURLY_R",
+"TKN_SQAURE_L",
+"TKN_SQAURE_R",
 "TKN_RETURN", 
-"TKN_AMPERSAND",
+"TKN_AT_SIGN",
 "TKN_UNIQUE_NAME",
 "TKN_VAR",
 "TKNE_COLON",
@@ -27,7 +30,19 @@ const char *enum_strings[] =
 "TKN_C8",// 16
 "TKN_MODULE", //17
 "TKN_IO", // 18
-"TKN_READLN" 
+"TKN_READLN",
+"TKN_DIVISION",
+"TKN_ASTERISK",
+"TKN_MINUS",
+"TKN_PLUS",
+"TKN_MODULUS",
+"TKN_DOT",
+"TKN_PIPE",
+"TKN_UNDERSCORE",
+"TKN_AMPERSAND",
+"TKN_EXCLAMATION",
+"TKN_GREATER",
+"TKN_LESSER"
 };
 
 Token *tokens = nullptr;
@@ -35,6 +50,8 @@ size_t tkn_count = 0;
 
 char buff[128];
 size_t i = 0;
+
+b8 float_flag = 0;
 
 Token *give_tokens(FILE *in)
 {
@@ -50,7 +67,7 @@ Token *give_tokens(FILE *in)
     i++;
     buff[i] = '\0';
     i=0;
-    tokens[tkn_count].type = TKN_AMPERSAND;
+    tokens[tkn_count].type = TKN_AT_SIGN;
     strcpy(tokens[tkn_count].value,buff);
     tkn_count++;
     c = fgetc(in);
@@ -115,15 +132,15 @@ Token *give_tokens(FILE *in)
              strcpy(tokens[tkn_count].value,buff);
              tkn_count++;
            }
-           else if(strcmp("c8",buff) == 0)
+           else if(strcmp("c1",buff) == 0)
            {
-             tokens[tkn_count].type = TKN_C8;
+             tokens[tkn_count].type = TKN_C1;
              strcpy(tokens[tkn_count].value,buff);
              tkn_count++;
            }
-            else if(strcmp("b8",buff) == 0)
+            else if(strcmp("b1",buff) == 0)
            {
-             tokens[tkn_count].type = TKN_B8;
+             tokens[tkn_count].type = TKN_B1;
              strcpy(tokens[tkn_count].value,buff);
              tkn_count++;
            }
@@ -181,6 +198,12 @@ Token *give_tokens(FILE *in)
            strcpy(tokens[tkn_count].value,buff);
            tkn_count++;
          }
+         else if(strcmp("true",buff) == 0 || strcmp("false",buff) == 0)
+         {
+           tokens[tkn_count].type = TKN_BOOL_VALUE;
+           strcpy(tokens[tkn_count].value,buff);
+           tkn_count++;
+         }
          
         
           else{
@@ -211,19 +234,32 @@ Token *give_tokens(FILE *in)
 
        case '0'...'9':
         
-        while(isdigit(c))
+        while(isdigit(c) || c == '.')
            {
-          buff[i] = (char)c;
+          
+            if(c == '.') float_flag = 1; 
+            buff[i] = (char)c;
             i++;
             c= fgetc(in); 
+          
+          
            }
+
            buff[i] = '\0';
            i = 0;
            ungetc(c,in);
+        
+        if(float_flag)
+        {
+        tokens[tkn_count].type = TKN_FLOAT_LIT;
+        strcpy(tokens[tkn_count++].value,buff);
+        }
+        else
+      {
         tokens[tkn_count].type = TKN_INT_LIT;
         strcpy(tokens[tkn_count].value,buff);
         tkn_count++;
-
+      }
         break;
 
        case ';':
@@ -270,14 +306,165 @@ Token *give_tokens(FILE *in)
        tokens[tkn_count].value[0] ='}';
        tokens[tkn_count].value[1] ='\0';
        tkn_count++;
+       
+       break;
+      
+      case '[':
 
-      break;
+       tokens[tkn_count].type = TKN_SQAURE_L;
+       tokens[tkn_count].value[0] ='[';
+       tokens[tkn_count].value[1] ='\0';
+       tkn_count++;
+       
+       break;
+       
+      case ']':
+
+       tokens[tkn_count].type = TKN_SQAURE_R;
+       tokens[tkn_count].value[0] =']';
+       tokens[tkn_count].value[1] ='\0';
+       tkn_count++;
+       
+       break;
+
+      case '.':
+
+       tokens[tkn_count].type = TKN_DOT;
+       tokens[tkn_count].value[0] ='.';
+       tokens[tkn_count].value[1] ='\0';
+       tkn_count++;
+       
+       break;
+
+      case '_':
+
+       tokens[tkn_count].type = TKN_UNDERSCORE;
+       tokens[tkn_count].value[0] ='_';
+       tokens[tkn_count].value[1] ='\0';
+       tkn_count++;
+       
+       break;
+
+      case ',':
+
+       tokens[tkn_count].type = TKN_COMMA;
+       tokens[tkn_count].value[0] =',';
+       tokens[tkn_count].value[1] ='\0';
+       tkn_count++;
+       
+       break;
+ 
+      case '/':
+
+       tokens[tkn_count].type = TKN_DIVISION;
+       tokens[tkn_count].value[0] ='/';
+       tokens[tkn_count].value[1] ='\0';
+       tkn_count++;
+       
+       break;
+
+      case '*':
+
+       tokens[tkn_count].type = TKN_ASTERISK;
+       tokens[tkn_count].value[0] ='*';
+       tokens[tkn_count].value[1] ='\0';
+       tkn_count++;
+       
+       break;
+ 
+      case '-':
+
+       tokens[tkn_count].type = TKN_MINUS;
+       tokens[tkn_count].value[0] ='-';
+       tokens[tkn_count].value[1] ='\0';
+       tkn_count++;
+       
+       break;
+
+      case '+':
+
+       tokens[tkn_count].type = TKN_PLUS;
+       tokens[tkn_count].value[0] ='+';
+       tokens[tkn_count].value[1] ='\0';
+       tkn_count++;
+       
+       break;
+
+      case '%':
+
+       tokens[tkn_count].type = TKN_MODULUS;
+       tokens[tkn_count].value[0] ='%';
+       tokens[tkn_count].value[1] ='\0';
+       tkn_count++;
+       
+       break;
+       
+      case '|':
+
+       tokens[tkn_count].type = TKN_PIPE;
+       tokens[tkn_count].value[0] ='|';
+       tokens[tkn_count].value[1] ='\0';
+       tkn_count++;
+       
+       break;
+
+      case '&':
+
+       tokens[tkn_count].type = TKN_AMPERSAND;
+       tokens[tkn_count].value[0] ='&';
+       tokens[tkn_count].value[1] ='\0';
+       tkn_count++;
+       
+       break;
+       
+       case '!':
+
+       tokens[tkn_count].type = TKN_EXCLAMATION;
+       tokens[tkn_count].value[0] ='!';
+       tokens[tkn_count].value[1] ='\0';
+       tkn_count++;
+       
+       break;
+   
+      case '>':
+
+       tokens[tkn_count].type = TKN_GREATER;
+       tokens[tkn_count].value[0] ='>';
+       tokens[tkn_count].value[1] ='\0';
+       tkn_count++;
+       
+       break;
+
+       case '<':
+
+       tokens[tkn_count].type = TKN_LESSER;
+       tokens[tkn_count].value[0] ='<';
+       tokens[tkn_count].value[1] ='\0';
+       tkn_count++;
+       
+       break;
+
+       case '=':
+
+       tokens[tkn_count].type = TKN_ASSIGN;
+       tokens[tkn_count].value[0] = '=';
+       tokens[tkn_count++].value[1] = '\0';
+
+       break;
+
+       case ':':
+
+       tokens[tkn_count].type = TKN_COLON;
+       tokens[tkn_count].value[0] = ':';
+       tokens[tkn_count++].value[1] = '\0';
   }
        
   c = fgetc(in);
  }
   return tokens;
 }
+
+
 size_t token_cnt()
 {
   return tkn_count;

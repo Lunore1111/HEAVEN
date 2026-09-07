@@ -1,9 +1,11 @@
 @Timeless
-{   
+{
 
-writeLn("whats ur age??");
-age : i32;
-readLn(age);
-writeLn(age);
-writeLn("ohh same age lets go on date");
+x: i32 = 11;
+xx : i64 = 1111;
+pi: f32 = 3.14;
+e : f64 = 2.72222222222;
+myname : string =  "lunore";
+ans : b1 = true;
+
 }

@@ -2,12 +2,21 @@
 #include<ctype.h>
 #include<stdlib.h>
 #include<string.h>
-#include "./lexer.h"
-#include "./parser.h"
+#include<lexer.h>
+#include<parser.h>
+#include<CTemp.h>
 
 int main(int argc,char **argv)
 {
    
+
+  if(argc < 2)
+  {
+     printf("pls pass enough argument !!!");
+     exit(EXIT_FAILURE);
+  }
+ 
+
   FILE *in = nullptr;
   in = fopen(argv[1],"r");
   if(in == nullptr)
@@ -18,9 +27,6 @@ int main(int argc,char **argv)
    
   tokens = give_tokens(in);
   
-
-
-
   size_t tkn_cnt = token_cnt();
 
   for(int i=0;i<tkn_cnt;i++)
@@ -38,9 +44,10 @@ int main(int argc,char **argv)
 
   fclose(in);
     
-  FILE *out = nullptr;
+  
+   FILE *out = nullptr;
   out = fopen("codegen/out.c","w");
-  if(out == nullptr)
+if(out == nullptr)
   {
     printf("you messed up file cant be open");
   }
@@ -48,34 +55,16 @@ int main(int argc,char **argv)
 
   parse(out);
   
- /* printf("\n");
+/*  printf("\n");
  for(int i=0;i<1;i++)
  {
    printf("identifier  |    type    |      value \n");
   printf("%s  %s  %s\n",table[0].identifier,table[0].type,table[0].value);
 }*/
-fclose(out);
-    
-  /* FILE *out = nullptr;
-    out = fopen("out.c","w");
-    if(out == nullptr)
-    {
-      perror("UNABLE TO OPEN FILE TRY AGAIN  !!");
-      exit(EXIT_FAILURE);
-    }
-    fprintf(out,
-        "#include<stdio.h>\n"
-        "int main()\n" 
-        "{\n"
-        "printf(\"%%s\",\"%s\");\n"
-         "return %s;\n"
-        " }",tokens[3].value,tokens[1].value);
-
- //       for(int i=0;i<tkn_count;i++){
-   //   printf("type : %d , value : %s\n",tokens[i].type,tokens[i].value);
-   //  }
-
-    fclose(out); */
-   free(tokens);
+ // fclose(in);
+   
+  
+  free(tokens);
   return 0;
-}
+
+  }

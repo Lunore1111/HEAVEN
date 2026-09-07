@@ -3,20 +3,26 @@
 #include<string.h>
 #include<stdlib.h>
 #include<ctype.h>
- typedef enum
+#include<CTemp.h> 
+typedef enum
 {
+
 TKN_RANDOM_IDEN, // 0
 TKN_WRITELN, // 1
 TKN_INT_LIT, // 2
+TKN_FLOAT_LIT,
+TKN_BOOL_VALUE,
 TKN_SEMI, // 3
 TKN_STRING, // 4
 TKN_OPERATOR, // 5
 TKN_LPAREN, // 6
 TKN_RPAREN, // 7
 TKN_CURLY_L, // 8
-TKN_CURLY_R, // 9
+TKN_CURLY_R,
+TKN_SQAURE_L,
+TKN_SQAURE_R,// 9
 TKN_RETURN, //  10
-TKN_AMPERSAND, // 11
+TKN_AT_SIGN, // 11
 TKN_UNIQUE_NAME, // 12
 TKN_VAR, // 13
 TKN_COLON, // 14
@@ -26,11 +32,24 @@ TKN_I64,
 TKN_F32,
 TKN_F64,
 TKN_VAR_STRING,
-TKN_B8,
-TKN_C8,// 16
+TKN_B1,
+TKN_C1,// 16
 TKN_MODULE, //17
 TKN_IO, // 18
-TKN_READLN 
+TKN_READLN,
+TKN_DIVISION,
+TKN_ASTERISK,
+TKN_MINUS,
+TKN_PLUS,
+TKN_MODULUS,
+TKN_DOT,
+TKN_PIPE,
+TKN_GREATER,
+TKN_LESSER,
+TKN_UNDERSCORE,
+TKN_AMPERSAND,
+TKN_COMMA,
+TKN_EXCLAMATION
 }Tokens;
 
 typedef struct 
@@ -43,6 +62,10 @@ typedef struct
 
 extern Token *tokens;
 extern size_t tkn_count;
+
+
+extern b8 float_flag;
+
 
 Token *give_tokens(FILE *in);
 size_t token_cnt();
