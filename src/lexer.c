@@ -145,13 +145,12 @@ Token *give_tokens(FILE *in)
              tkn_count++;
            }
            
-           
            ungetc(c,in); //  i32
          }
           // FOR READING NORMAL ALPHABETS  
         else { 
            
-        while(isalpha(c)){
+        while(isalpha(c) || c == '_'){
              buff[i] = (char)c;
                i++;
             c =  fgetc(in);

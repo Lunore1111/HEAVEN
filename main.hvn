@@ -1,11 +1,6 @@
 @Timeless
 {
 
-x: i32 = 11;
-xx : i64 = 1111;
-pi: f32 = 3.14;
-e : f64 = 2.72222222222;
-myname : string =  "lunore";
-ans : b1 = true;
+writeLn("hello my princess !!");
 
 }

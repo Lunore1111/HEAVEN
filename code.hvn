@@ -1,0 +1,55 @@
+
+
+let sum(x:i32,y:i32):
+
+return x+y;
+elet
+
+alias struct vector:
+
+x:i32;
+y:i32;
+
+estruct
+
+
+
+@Lunore
+{
+
+x : i32 = 10;
+
+writeLn(x);
+
+x = sum(20,30);
+
+
+
+while tt--:
+  writeLn("you are beautiful");
+
+ewhile;
+
+
+
+for i:i32 = 0;i<5;i++:
+ writeLn(i)
+efor
+
+if x>18:
+  writeLn("you are eligible");
+
+else:
+  writeLn("your are not eligible");
+
+eif
+
+arr:[]i32 = {1,2,3,4,5};
+
+vector v = {
+  x = 10;
+  y = 10;
+}
+
+
+}
