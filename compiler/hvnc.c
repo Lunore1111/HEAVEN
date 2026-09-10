@@ -16,7 +16,7 @@ int main(int argc,char **argv)
 {
    char commands_buff[128];
 
-  if(argc < 2)
+  if(argc<2)
   {
      printf("pls pass enough argument !!!");
      exit(EXIT_FAILURE);
@@ -35,14 +35,14 @@ int main(int argc,char **argv)
   
   size_t tkn_cnt = token_cnt();
 
- /* for(int i=0;i<tkn_cnt;i++)
+ for(int i=0;i<tkn_cnt;i++)
   {
  
      printf("[ No. : %d, type : %d , value : %s ]\n",i,tokens[i].type,tokens[i].value);
  
 
   } 
-*/
+
 
  //  printf("total token cnt %d\n",token_cnt());
   // printf("%s\n",enum_strings[1]);
@@ -52,7 +52,7 @@ int main(int argc,char **argv)
     
    
     
-   for(i32 i=0;i<argc;i++) 
+     for(i32 i=0;i<argc;i++) 
    {
 
     if(strcmp(argv[i],"-o") == 0) 
@@ -70,7 +70,8 @@ int main(int argc,char **argv)
   /*
       Tthis is to generate output 
      */
-char* out_flag_name = nullptr;     // this is not very nice way to do 
+
+   char* out_flag_name = nullptr;     // this is not very nice way to do 
 out_flag_name = output_flag_name;  // pls change if you found good solution
 
 if(out_flag_name == nullptr)
@@ -93,20 +94,27 @@ parse(out);
 
 fclose(out);
 
+// till this useful part 
+
+
 /*  printf("\n");
  for(int i=0;i<1;i++)
  {
    printf("identifier  |    type    |      value \n");
   printf("%s  %s  %s\n",table[0].identifier,table[0].type,table[0].value);
 }*/
- printf("%s\n",out_flag_name); 
+ 
+
+// this is useful part 
+
+  printf("%s\n",out_flag_name); 
  snprintf(commands_buff,sizeof(commands_buff),"gcc-15 -std=c23 %s.c -o %s",out_flag_name,out_flag_name);
   
  system(commands_buff);
 
- snprintf(commands_buff,sizeof(commands_buff),"rm %s.c",out_flag_name);
+ // snprintf(commands_buff,sizeof(commands_buff),"rm %s.c",out_flag_name);
  
- system(commands_buff);
+ // system(commands_buff);
   
 
 

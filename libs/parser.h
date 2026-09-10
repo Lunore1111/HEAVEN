@@ -43,6 +43,7 @@ void expect_any_read(Tokens any_type);
 void expect_any_var_type(Tokens any_type);
 bool expect_any_syntax_var(Tokens any_type);
 void parse_write(FILE *out,Tokens type);
+void parse_nl(FILE *out);
 void parse_read(FILE *out);
 void parse_main(FILE *out);
 void parse_statement(FILE *out);

@@ -203,9 +203,71 @@ Token *give_tokens(FILE *in)
            strcpy(tokens[tkn_count].value,buff);
            tkn_count++;
          }
+         else if(strcmp("let",buff) == 0)
+         {
+           tokens[tkn_count].type = TKN_LET;
+           strcpy(tokens[tkn_count].value,buff);
+           tkn_count++;
+         }
+         else if(strcmp("elet",buff) == 0)
+         {
+           tokens[tkn_count].type = TKN_ELET;
+           strcpy(tokens[tkn_count].value,buff);
+           tkn_count++;
+         }
+          else if(strcmp("if",buff) == 0)
+         {
+           tokens[tkn_count].type = TKN_IF;
+           strcpy(tokens[tkn_count].value,buff);
+           tkn_count++;
+         }
+          else if(strcmp("elif",buff) == 0)
+         {
+           tokens[tkn_count].type = TKN_ELIF;
+           strcpy(tokens[tkn_count].value,buff);
+           tkn_count++;
+         }
+         else if(strcmp("else",buff) == 0)
+         {
+           tokens[tkn_count].type = TKN_ELSE;
+           strcpy(tokens[tkn_count].value,buff);
+           tkn_count++;
+         }
+          else if(strcmp("eif",buff) == 0)
+         {
+           tokens[tkn_count].type = TKN_EIF;
+           strcpy(tokens[tkn_count].value,buff);
+           tkn_count++;
+         }
          
-        
-          else{
+          else if(strcmp("void",buff) == 0)
+         {
+           tokens[tkn_count].type = TKN_VOID;
+           strcpy(tokens[tkn_count].value,buff);
+           tkn_count++;
+         }
+
+          else if(strcmp("global",buff) == 0)
+         {
+           tokens[tkn_count].type = TKN_GLOBAL;
+           strcpy(tokens[tkn_count].value,buff);
+           tkn_count++;
+         }
+
+         else if(strcmp("defer",buff) == 0)
+         {
+           tokens[tkn_count].type = TKN_DEFER;
+           strcpy(tokens[tkn_count].value,buff);
+           tkn_count++;
+         }
+         else if(strcmp("nl",buff) == 0)
+         {
+           tokens[tkn_count].type = TKN_NL;
+           strcpy(tokens[tkn_count].value,buff);
+           tkn_count++;
+         }
+
+         else{
             tokens[tkn_count].type = TKN_VAR;
             strcpy(tokens[tkn_count].value,buff);
             tkn_count++;

@@ -1,6 +1,19 @@
 @Timeless
 {
+x : i32;
+readLn(x);
+writeLn(x);nl;
 
-writeLn("hello my princess !!");
+pi : f32;
+readLn(pi);
+writeLn(pi);nl;
+
+e : f64;
+readLn(e);
+writeLn(e);nl;
+
+name : string;
+readLn(name);
+writeLn(name);nl;
 
 }
