@@ -293,6 +293,25 @@ Token *give_tokens(FILE *in)
          
         break;
 
+       case '\'':
+       
+        c = fgetc(in);
+    
+        while( c != '\'' && c != EOF)
+        {
+        buff[i] = (char)c;
+        i++;
+        c =fgetc(in);
+      
+        }
+        buff[i] = '\0';
+        i=0;
+        tokens[tkn_count].type = TKN_CHAR;
+        strcpy(tokens[tkn_count].value,buff);
+        tkn_count++;
+        
+        break;
+
        case '0'...'9':
         
         while(isdigit(c) || c == '.')

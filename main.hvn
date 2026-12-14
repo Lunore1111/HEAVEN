@@ -1,19 +1,8 @@
 @Timeless
 {
-x : i32;
-readLn(x);
-writeLn(x);nl;
 
-pi : f32;
-readLn(pi);
-writeLn(pi);nl;
+c : c1 = 'c';
 
-e : f64;
-readLn(e);
-writeLn(e);nl;
-
-name : string;
-readLn(name);
-writeLn(name);nl;
+writeLn(c);
 
 }

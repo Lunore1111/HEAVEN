@@ -1,4 +1,4 @@
-#include<parser.h>
+#include "./parser.h"
 
 #include<ctype.h>
 #include<stdlib.h>
@@ -159,7 +159,12 @@ void expect_any_var_type(Tokens any_type)
   { 
     global_type = TKN_VAR_STRING;
     table[table_pos].type = TKN_VAR_STRING;
-  } // else if(tokens[current].type == TKN_C1) global_type = "c1";
+  } 
+  else if(tokens[current].type == TKN_C1) 
+  {
+    global_type = TKN_C1;
+    table[table_pos].type = TKN_C1;
+  }
   else if(tokens[current].type == TKN_B1) 
   { 
     global_type = TKN_B1;
@@ -182,7 +187,7 @@ bool expect_any_syntax_var(Tokens any_type)
   else if(tokens[current].type == TKN_FLOAT_LIT) current++;
   else if(tokens[current].type == TKN_FLOAT_LIT) current++;
   else if(tokens[current].type == TKN_STRING) current++;
-  // else if(tokens[current].type == TKN_C1) current++;
+  else if(tokens[current].type == TKN_CHAR) current++;
   else if(tokens[current].type == TKN_BOOL_VALUE) current++;
     
     check_var_syntax = true;
@@ -195,7 +200,7 @@ bool expect_any_syntax_var(Tokens any_type)
 
 void parse_write(FILE *out,Tokens type)
 {
-
+printf("writeln part is running");
 expect(TKN_WRITELN);
 expect(TKN_LPAREN);
 // printf("parser.c  : token is : %d",tokens[current].type);
@@ -223,6 +228,12 @@ else if(store_type == TKN_F64) fprintf(out,"printf(\"%%%s\",%s);\n",float_format
 
 else if(store_type == TKN_VAR_STRING) fprintf(out,"printf(\"%%%s\",%s);\n",string_format,temp_var_name);
 
+else if(store_type == TKN_C1) 
+{ 
+NL;
+printf("that print fot char type did happen");
+  fprintf(out,"printf(\"%%%s\",%s);\n",char_format,temp_var_name);
+}
 else 
 { 
   printf("else part of parse_write runs");
@@ -255,9 +266,12 @@ void parse_read(FILE* out)
 
    else if(store_type == TKN_F64) fprintf(out,"scanf(\"%%%s\",&%s);\n",float_format,temp_var_name);
 
-   else if(store_type == TKN_VAR_STRING) fprintf(out,"int32_t c_vaccum;\n\
+   else if(store_type == TKN_VAR_STRING) { fprintf(out,"int32_t c_vaccum;\n\
 while((c_vaccum =getchar()) != \'\\n\' && c_vaccum != EOF);\n\
 fgets(%s,sizeof(%s),%s);\n",temp_var_name,temp_var_name,"stdin");   
+}
+
+   else if(store_type == TKN_C1) fprintf(out,"scanf(\"%%%s\",&%s);\n",char_format,temp_var_name);
 }
 
 
@@ -323,7 +337,11 @@ void parse_statement(FILE* out)
   fprintf(out,"char %s[256] =",name);
   fprintf(out,"\"%s\";\n",val);
   }
-
+  else if(global_type == TKN_C1)
+  {
+    fprintf(out,"char %s = ",name);
+    fprintf(out,"\'%s\';\n",val);
+  }
   else if(global_type == TKN_B1)
   {
   fprintf(out,"bool %s =",name);
@@ -348,6 +366,8 @@ void parse_statement(FILE* out)
   else if(global_type == TKN_F64) fprintf(out,"double %s;\n",name);
 
   else if(global_type ==  TKN_VAR_STRING) fprintf(out,"char %s[256];\n",name);
+ 
+  else if(global_type ==  TKN_C1) fprintf(out,"char %s;\n",name);
   
   else if(global_type == TKN_B1) fprintf(out,"bool %s;\n",name);
   
@@ -355,7 +375,8 @@ void parse_statement(FILE* out)
   table_pos++;
 }
 
-
+// char c = 'c';
+//  char c;
 
 void parse_lower_main(FILE *out)
 {

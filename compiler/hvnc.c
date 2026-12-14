@@ -108,11 +108,11 @@ fclose(out);
 // this is useful part 
 
   printf("%s\n",out_flag_name); 
- snprintf(commands_buff,sizeof(commands_buff),"gcc-15 -std=c23 %s.c -o %s",out_flag_name,out_flag_name);
+  snprintf(commands_buff,sizeof(commands_buff),"gcc-15 -std=c23 %s.c -o %s",out_flag_name,out_flag_name);
   
- system(commands_buff);
+   system(commands_buff);
 
- // snprintf(commands_buff,sizeof(commands_buff),"rm %s.c",out_flag_name);
+  // snprintf(commands_buff,sizeof(commands_buff),"rm %s.c",out_flag_name);
  
  // system(commands_buff);
   

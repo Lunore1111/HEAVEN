@@ -1,0 +1,15 @@
+#CMake build files
+build/
+cmake-build-*/ 
+
+# object files 
+*.o 
+*.obj 
+
+#static and shared libs 
+*.a 
+*.o 
+*.dylib 
+
+# executable 
+*.exe
